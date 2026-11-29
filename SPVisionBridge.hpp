@@ -90,7 +90,8 @@ class SPVisionBridge
                  const Param& param = Param{})
       : uart_(uart), cmd_(cmd), param_(param)
   {
-    LibXR::CRC16::GenerateTable();
+    const uint8_t crc_init = 0U;
+    static_cast<void>(LibXR::CRC16::Calculate(&crc_init, 0U));
 
     rx_thread_.Create(this, RxThreadFunc, "SPVisionRx", task_stack_depth,
                       param_.rx_priority);
